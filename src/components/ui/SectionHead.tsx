@@ -1,10 +1,9 @@
 import { Eyebrow, Ornament } from "@/components/ui";
-import type { ReactNode } from "react";
+import type { WithChildren } from "@/types/ui";
 
-type SectionHeadProps = {
+type SectionHeadProps = WithChildren & {
   eyebrow: string;
   light?: boolean;
-  children: ReactNode;
   sub?: string;
   ornGlyph?: string;
   headingId?: string;

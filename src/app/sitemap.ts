@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/data/seo";
+import { publishedRoutes } from "@/data/site-routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: siteUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  const lastModified = new Date();
+
+  return publishedRoutes.map((route) => ({
+    url: route.path === "/" ? siteUrl : `${siteUrl}${route.path}`,
+    lastModified,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+  }));
 }

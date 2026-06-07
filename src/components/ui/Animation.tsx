@@ -1,10 +1,9 @@
-import type { CSSProperties, ElementType, ReactNode } from "react";
+import type { ElementType } from "react";
+import type { InlineStyle, WithChildren } from "@/types/ui";
 
-type AnimateOnScrollProps<T extends ElementType> = {
+type AnimateOnScrollProps<T extends ElementType> = InlineStyle & WithChildren & {
   as?: T;
-  children: ReactNode;
   className?: string;
-  style?: CSSProperties;
 };
 
 export default function AnimateOnScroll<T extends ElementType = "div">({

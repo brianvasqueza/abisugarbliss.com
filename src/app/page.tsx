@@ -1,16 +1,27 @@
-import SitePage from "@/components/layout/SitePage";
-import { businessJsonLd, serviceJsonLd, websiteJsonLd } from "@/data/seo";
+import HomePage from "@/features/home/HomePage";
+import JsonLd from "@/components/seo/JsonLd";
+import { getPublishedRoute } from "@/data/site-routes";
+import {
+  createBreadcrumbSchema,
+  createLocalBusinessSchema,
+  createProductItemListSchema,
+  createServiceSchema,
+  createWebsiteSchema,
+} from "@/lib/seo/schema";
 
 export default function Page() {
-  const jsonLd = [businessJsonLd, websiteJsonLd, serviceJsonLd];
+  const jsonLd = [
+    createLocalBusinessSchema(),
+    createWebsiteSchema(),
+    createServiceSchema(),
+    createProductItemListSchema(),
+    createBreadcrumbSchema(getPublishedRoute("/")),
+  ];
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <SitePage />
+      <JsonLd data={jsonLd} />
+      <HomePage />
     </>
   );
 }

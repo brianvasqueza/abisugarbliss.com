@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import MobileNavigation from "@/components/layout/MobileNavigation";
 import Navigation from "@/components/layout/Navigation";
 import { navigationLinks } from "@/data/navigation";
+import { scrollToSection } from "@/lib/navigation";
+import { seasonalPromo } from "@/features/home/data/seasonal";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -18,8 +22,11 @@ export default function Header() {
 
   const go = (id: string) => {
     setOpen(false);
-    const el = document.getElementById(id);
-    if (el) window.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" });
+    if (pathname === "/") {
+      scrollToSection(id);
+    } else {
+      window.location.href = `/#${id}`;
+    }
   };
 
   return (
@@ -34,21 +41,63 @@ export default function Header() {
         padding: scrolled ? "14px 0" : "22px 0",
       }}
     >
-      <div className="mx-auto px-6 flex items-center justify-between" style={{ maxWidth: 1280 }}>
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="font-script"
+      {!scrolled && seasonalPromo.active && (
+        <div
           style={{
-            fontSize: 30,
-            color: "var(--gold)",
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-            lineHeight: 1,
+            background: "var(--dark)",
+            borderBottom: "1px solid rgba(201,150,106,.18)",
+            padding: "9px 24px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 10,
+            flexWrap: "wrap",
           }}
         >
-          AbiSugarBliss
-        </button>
+          <span style={{ fontSize: 14 }} aria-hidden="true">{seasonalPromo.icon}</span>
+          <span
+            className="font-sans"
+            style={{ fontSize: 11, color: "rgba(255,255,255,.72)", letterSpacing: ".1em", textTransform: "uppercase" }}
+          >
+            {seasonalPromo.message}
+          </span>
+          {seasonalPromo.cta && (
+            <>
+              <span style={{ color: "rgba(201,150,106,.45)", fontSize: 11 }}>·</span>
+              <a
+                href={`/#${seasonalPromo.cta.id}`}
+                className="asb-navlink"
+                style={{ color: "var(--gold-light)", fontSize: 11, letterSpacing: ".1em" }}
+                onClick={(event) => {
+                  event.preventDefault();
+                  go(seasonalPromo.cta!.id);
+                }}
+              >
+                {seasonalPromo.cta.label}
+              </a>
+            </>
+          )}
+        </div>
+      )}
+      <div className="mx-auto px-6 flex items-center justify-between" style={{ maxWidth: 1280 }}>
+        {pathname === "/" ? (
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="font-script"
+            aria-label="AbiSugarBliss home"
+            style={{ fontSize: 30, color: "var(--gold)", background: "none", border: "none", cursor: "pointer", lineHeight: 1 }}
+          >
+            AbiSugarBliss
+          </button>
+        ) : (
+          <a
+            href="/"
+            className="font-script"
+            style={{ fontSize: 30, color: "var(--gold)", textDecoration: "none", lineHeight: 1 }}
+          >
+            AbiSugarBliss
+          </a>
+        )}
         <Navigation links={navigationLinks} onNavigate={go} />
         <button
           className="md:hidden"

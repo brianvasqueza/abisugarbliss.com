@@ -1,12 +1,11 @@
 "use client";
 
-import type { MouseEventHandler, ReactNode } from "react";
+import type { ButtonClickHandler, WithChildren } from "@/types/ui";
 
-type GoldButtonProps = {
-  children: ReactNode;
+type GoldButtonProps = WithChildren & {
   filled?: boolean;
   light?: boolean;
-  onClick?: MouseEventHandler<HTMLButtonElement>;
+  onClick?: ButtonClickHandler;
   className?: string;
 };
 

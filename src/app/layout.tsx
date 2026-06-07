@@ -1,7 +1,9 @@
 import "../styles/globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { seo } from "@/data/seo";
+import StickyMobileCta from "@/components/layout/StickyMobileCta";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 export const metadata: Metadata = {
   metadataBase: new URL(seo.url),
@@ -49,6 +51,11 @@ export const metadata: Metadata = {
   category: "food",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 type RootLayoutProps = {
   children: ReactNode;
 };
@@ -56,7 +63,18 @@ type RootLayoutProps = {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
+      <body>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        {children}
+        <ScrollReveal />
+        <StickyMobileCta />
+      </body>
     </html>
   );
 }
