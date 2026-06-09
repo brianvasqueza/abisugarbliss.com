@@ -6,6 +6,7 @@ dist/
 !.env.example
 .DS_Store
 src/assets/
+tsconfig.tsbuildinfo
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

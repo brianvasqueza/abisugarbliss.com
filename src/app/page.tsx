@@ -3,11 +3,14 @@ import JsonLd from "@/components/seo/JsonLd";
 import { getPublishedRoute } from "@/data/site-routes";
 import {
   createBreadcrumbSchema,
+  createHomeImageSchema,
+  createLocationItemListSchema,
   createLocalBusinessSchema,
   createProductItemListSchema,
+  createServiceItemListSchema,
   createServiceSchema,
   createWebsiteSchema,
-} from "@/lib/seo/schema";
+} from "@/lib/seo";
 
 export default function Page() {
   const jsonLd = [
@@ -15,6 +18,9 @@ export default function Page() {
     createWebsiteSchema(),
     createServiceSchema(),
     createProductItemListSchema(),
+    createServiceItemListSchema(),
+    createLocationItemListSchema(),
+    createHomeImageSchema(),
     createBreadcrumbSchema(getPublishedRoute("/")),
   ];
 

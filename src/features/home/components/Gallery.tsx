@@ -1,5 +1,5 @@
 import ImageTile from "@/components/ui/ImageTile";
-import AnimateOnScroll from "@/components/ui/Animation";
+import AnimateOnScroll from "@/components/ui/motion/AnimateOnScroll";
 import SectionHead from "@/components/ui/SectionHead";
 import { galleryImages } from "@/features/home/data/gallery";
 

@@ -1,25 +1,21 @@
-"use client";
-
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/ui/PageHero";
 import ImageTile from "@/components/ui/ImageTile";
-import AnimateOnScroll from "@/components/ui/Animation";
+import AnimateOnScroll from "@/components/ui/motion/AnimateOnScroll";
 import { galleryImages } from "@/features/home/data/gallery";
 import { IMG } from "@/data/images";
 import type { GalleryImage } from "@/types/content";
 
 const extraImages: readonly GalleryImage[] = [
-  { id: IMG.oreosVariety,      label: "Oreos & Pretzels — Tray Display",  height: 290 },
-  { id: IMG.strawberriesDark,  label: "Dark Chocolate Strawberries",       height: 270 },
+  { id: IMG.giftBoxPackaged,   label: "Sealed custom gift box with chocolate-dipped treats — AbiSugarBliss Houston TX",               height: 380 },
+  { id: IMG.oreosVariety,      label: "Tray display of chocolate Oreos and dipped pretzels — custom desserts by AbiSugarBliss",        height: 290 },
+  { id: IMG.strawberriesDark,  label: "Dark chocolate-dipped strawberries with custom drizzle — Houston TX custom treats",             height: 270 },
 ] as const;
 
 const allImages = [...galleryImages, ...extraImages] as const;
 
 export default function GalleryPage() {
-  useScrollReveal();
-
   return (
     <div>
       <Header />
@@ -27,7 +23,7 @@ export default function GalleryPage() {
         <PageHero
           eyebrow="@abisugarbliss · Real Orders · Real Clients"
           title="Sweet Moments"
-          sub="Every photo here is a real order — designed for a real birthday, a real quinceañera, a real person who wanted something special."
+          sub="Every photo here is a real order — made for a real birthday, a real quinceañera, a real person who deserved something beautiful."
         />
 
         <section style={{ background: "var(--bg)", padding: "80px 0 100px", position: "relative" }}>

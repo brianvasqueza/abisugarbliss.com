@@ -1,7 +1,8 @@
 import { IMG } from "@/data/images";
-import { unsplashImage } from "@/lib/images";
+import { absoluteImageSource } from "@/lib/images";
 
 export const siteUrl = "https://abisugarbliss.com";
+export const seoLastModified = "2026-06-07";
 
 export const seo = {
   siteName: "AbiSugarBliss",
@@ -17,5 +18,5 @@ export const seo = {
   region: "TX",
   country: "US",
   instagram: "https://instagram.com/abisugarbliss",
-  ogImage: IMG.hero.startsWith("/") ? `${siteUrl}${IMG.hero}` : unsplashImage(IMG.hero, 1200, 82),
+  ogImage: absoluteImageSource(IMG.hero, { siteUrl, width: 1200, quality: 82 }),
 } as const;

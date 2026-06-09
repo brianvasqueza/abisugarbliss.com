@@ -1,16 +1,11 @@
-"use client";
-
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/ui/PageHero";
-import AnimateOnScroll from "@/components/ui/Animation";
+import AnimateOnScroll from "@/components/ui/motion/AnimateOnScroll";
 import SectionHead from "@/components/ui/SectionHead";
 import { faqs } from "@/features/faq/data/faqs";
 
 export default function FaqPage() {
-  useScrollReveal();
-
   return (
     <div>
       <Header />
@@ -18,7 +13,7 @@ export default function FaqPage() {
         <PageHero
           eyebrow="Questions & Answers"
           title="FAQ"
-          sub="Everything you need to know — from how to order to what to expect when your treats arrive."
+          sub="Honest answers to the most common questions. If yours isn't here, just reach out."
           script={false}
         />
 
@@ -118,7 +113,7 @@ export default function FaqPage() {
                 lineHeight: 1.65,
               }}
             >
-              Just reach out. We&apos;re real people and we love helping you figure out what&apos;s right for your occasion.
+              We&apos;re real people and we respond quickly. If your question isn&apos;t on the list, just reach out — we&apos;ll figure it out together.
             </p>
             <div className="flex flex-wrap items-center justify-center" style={{ gap: 14, marginTop: 8 }}>
               <a

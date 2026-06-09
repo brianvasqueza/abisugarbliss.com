@@ -29,11 +29,12 @@ export default function Navigation({ links, onNavigate }: NavigationProps) {
       </nav>
       <div className="hidden md:block">
         <a
-          href="/contact"
-          className="asb-btn asb-btn-outline"
+          href="/contact#inquiry-form"
+          className="asb-btn asb-btn-filled"
           style={{ padding: "11px 26px", fontSize: 12, textDecoration: "none", display: "inline-block" }}
         >
-          Order Now
+          <span className="asb-btn-shine" aria-hidden="true" />
+          <span style={{ position: "relative", zIndex: 1 }}>Start Order →</span>
         </a>
       </div>
     </>

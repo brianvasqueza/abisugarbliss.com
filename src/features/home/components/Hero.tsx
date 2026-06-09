@@ -7,7 +7,7 @@ import { IMG } from "@/data/images";
 export default function Hero() {
   const items = [
     {
-      d: ".1s",
+      d: ".05s",
       el: (
         <span className="pulse-orn" style={{ display: "inline-block", color: "var(--gold-light)", fontSize: 22 }} aria-hidden="true">
           ✦
@@ -15,7 +15,7 @@ export default function Hero() {
       ),
     },
     {
-      d: ".3s",
+      d: ".17s",
       el: (
         <p className="asb-eyebrow asb-hero-eyebrow" style={{ color: "var(--gold-light)", letterSpacing: ".22em" }}>
           Houston, TX&nbsp;&nbsp;·&nbsp;&nbsp;Custom Handcrafted Treats
@@ -23,7 +23,8 @@ export default function Hero() {
       ),
     },
     {
-      d: ".5s",
+      d: ".3s",
+      lcp: true,
       el: (
         <h1
           id="hero-title"
@@ -40,9 +41,9 @@ export default function Hero() {
         </h1>
       ),
     },
-    { d: ".7s", el: <Ornament glyph="◆" light width={220} /> },
+    { d: ".44s", el: <Ornament glyph="◆" light width={220} /> },
     {
-      d: ".9s",
+      d: ".56s",
       el: (
         <p
           className="font-serif"
@@ -58,7 +59,7 @@ export default function Hero() {
       ),
     },
     {
-      d: "1.1s",
+      d: ".68s",
       el: (
         <p
           className="font-sans asb-hero-copy"
@@ -71,25 +72,26 @@ export default function Hero() {
             margin: 0,
           }}
         >
-          Hand-dipped chocolate strawberries, themed cake pops, pretzel towers, and custom gift boxes — made right here in Houston for birthdays, quinceañeras, weddings, and everything in between.
+          Every order is made by hand, themed to your celebration, and ready exactly when you need it — from a single strawberry bouquet to a full dessert table.
         </p>
       ),
     },
     {
-      d: "1.35s",
+      d: ".84s",
       el: (
         <div className="flex flex-wrap items-center justify-center asb-hero-actions" style={{ gap: 16, marginTop: 6 }}>
-          <GoldButton filled onClick={() => document.getElementById("treats")?.scrollIntoView({ behavior: "smooth" })}>
-            Ver Nuestros Treats
-          </GoldButton>
-          <GoldButton light onClick={() => document.getElementById("order")?.scrollIntoView({ behavior: "smooth" })}>
-            Order Now
+          <a href="/contact#inquiry-form" className="asb-btn asb-btn-filled" style={{ textDecoration: "none" }}>
+            <span className="asb-btn-shine" aria-hidden="true" />
+            <span style={{ position: "relative", zIndex: 1 }}>Start Your Order →</span>
+          </a>
+          <GoldButton light onClick={() => document.getElementById("treats")?.scrollIntoView({ behavior: "smooth" })}>
+            See Our Treats
           </GoldButton>
         </div>
       ),
     },
     {
-      d: "1.55s",
+      d: ".97s",
       el: (
         <div className="flex flex-wrap items-center justify-center" style={{ gap: 10 }}>
           {(["500+ Orders", "5★ Rated", "Houston, TX"] as const).map((label) => (
@@ -119,11 +121,13 @@ export default function Hero() {
       <div className="hero-zoom" style={{ position: "absolute", inset: 0 }}>
         <ImageTile
           id={IMG.hero}
-          label="Chocolate Strawberries"
+          label="Custom chocolate-covered strawberries with roses — AbiSugarBliss Houston TX"
+          className="asb-lcp-tile"
           w={1700}
           position="center"
           loading="eager"
           fetchPriority="high"
+          sizes="100vw"
           style={{ width: "100%", height: "100%" }}
         />
       </div>
@@ -137,7 +141,7 @@ export default function Hero() {
       <div style={{ position: "relative", zIndex: 2, height: "100%" }} className="asb-hero-content flex flex-col items-center justify-center text-center px-6">
         <div className="flex flex-col items-center" style={{ gap: 20 }}>
           {items.map((it, i) => (
-            <div key={i} className="fade-up" style={{ animationDelay: it.d }}>
+            <div key={i} className={`fade-up ${it.lcp ? "asb-lcp-content" : ""}`.trim()} style={{ animationDelay: it.d }}>
               {it.el}
             </div>
           ))}
@@ -153,7 +157,7 @@ export default function Hero() {
             background: "none",
             border: "none",
             cursor: "pointer",
-            animationDelay: "1.75s",
+            animationDelay: "1.1s",
             lineHeight: 1,
           }}
           aria-label="Scroll"

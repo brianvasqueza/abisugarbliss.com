@@ -1,4 +1,4 @@
-import AnimateOnScroll from "@/components/ui/Animation";
+import AnimateOnScroll from "@/components/ui/motion/AnimateOnScroll";
 import SectionHead from "@/components/ui/SectionHead";
 import { StepCard } from "@/components/ui/cards";
 import { orderSteps } from "@/features/home/data/content";
@@ -32,25 +32,22 @@ export default function HowToOrder() {
             />
           ))}
         </div>
-        <AnimateOnScroll className="flex flex-col items-center text-center" style={{ marginTop: 48, gap: 12 }}>
+        <AnimateOnScroll className="flex flex-col items-center text-center" style={{ marginTop: 48, gap: 14 }}>
           <p className="font-sans" style={{ fontWeight: 300, color: "var(--muted)", fontSize: 14, margin: 0 }}>
             Step 1 is the only hard part. We handle everything after.
           </p>
           <div className="flex flex-wrap items-center justify-center" style={{ gap: 12 }}>
-            <a href="tel:+13463297493" className="asb-btn asb-btn-filled" style={{ textDecoration: "none" }}>
+            <a href="/contact#inquiry-form" className="asb-btn asb-btn-filled" style={{ textDecoration: "none" }}>
               <span className="asb-btn-shine" aria-hidden="true" />
-              <span style={{ position: "relative", zIndex: 1 }}>Call or Text Us →</span>
+              <span style={{ position: "relative", zIndex: 1 }}>Start Your Order →</span>
             </a>
-            <a
-              href="https://instagram.com/abisugarbliss"
-              target="_blank"
-              rel="noopener"
-              className="asb-btn asb-btn-outline"
-              style={{ textDecoration: "none" }}
-            >
-              DM on Instagram
+            <a href="tel:+13463297493" className="asb-btn asb-btn-outline" style={{ textDecoration: "none" }}>
+              Call or Text Us
             </a>
           </div>
+          <p className="font-sans" style={{ fontWeight: 300, color: "var(--muted)", fontSize: 12, margin: 0, letterSpacing: ".03em" }}>
+            ✓ Usually responds within 2–3 hours · Mon–Sat 9am–7pm · No commitment to inquire
+          </p>
         </AnimateOnScroll>
       </div>
     </section>

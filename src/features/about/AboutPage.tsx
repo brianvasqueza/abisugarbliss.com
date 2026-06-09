@@ -1,10 +1,7 @@
-"use client";
-
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/ui/PageHero";
-import AnimateOnScroll from "@/components/ui/Animation";
+import AnimateOnScroll from "@/components/ui/motion/AnimateOnScroll";
 import SectionHead from "@/components/ui/SectionHead";
 import { Ornament } from "@/components/ui";
 import { TestimonialCard } from "@/components/ui/cards";
@@ -17,17 +14,17 @@ const values = [
   {
     icon: "✦",
     title: "100% Custom",
-    body: "No templates. No repeats. Every order is built from scratch around your colors, your theme, and your vision. What you imagine is what you get.",
+    body: "No two orders look alike. Every treat is built from scratch for your event — your colors, your theme, your style. What you describe is what shows up on the table.",
   },
   {
     icon: "♡",
     title: "Handmade with Care",
-    body: "Every treat is crafted by hand, with the same attention to detail we'd give our own family's celebration. You taste the difference.",
+    body: "Every dip, every drizzle, every detail — done by hand. There's no shortcut to something that looks this intentional.",
   },
   {
     icon: "📍",
     title: "Houston Local",
-    body: "Born and based in Houston, TX. We serve the city and communities we love — from Katy to Pearland, Sugar Land to the Heights.",
+    body: "Born and based here. We serve the communities we call home — from Katy to Pearland, Sugar Land to the East End.",
   },
 ] as const;
 
@@ -43,8 +40,6 @@ const treatTypes = [
 ] as const;
 
 export default function AboutPage() {
-  useScrollReveal();
-
   return (
     <div>
       <Header />
@@ -52,7 +47,7 @@ export default function AboutPage() {
         <PageHero
           eyebrow="Houston, TX · Made With Love"
           title="Our Story"
-          sub="Every treat is a love letter — handcrafted, themed, and made just for your celebration."
+          sub="Every order is made by hand, themed to your celebration, and packaged with the care it deserves."
         />
 
         {/* Brand story */}
@@ -84,8 +79,9 @@ export default function AboutPage() {
               >
                 <ImageTile
                   id={IMG.strawberries}
-                  label="Custom chocolate strawberries"
+                  label="Custom chocolate-covered strawberries on a display platter — AbiSugarBliss Houston TX"
                   w={900}
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   style={{ width: "100%", height: "100%" }}
                 />
               </div>
@@ -111,18 +107,18 @@ export default function AboutPage() {
                   margin: 0,
                 }}
               >
-                At AbiSugarBliss, every order starts with a conversation. You tell us your theme,
-                your colors, your guest count — and we get to work making something you&apos;ll be
-                proud to put on the table.
+                At AbiSugarBliss, every order starts with a conversation. You tell us what
+                you&apos;re celebrating — the colors, the theme, the people — and we get to work on
+                something that feels like it was always going to be there.
               </p>
               <p
                 className="font-sans"
                 style={{ fontWeight: 300, color: "var(--text)", fontSize: 15, lineHeight: 1.75, margin: 0 }}
               >
-                We believe the treats on your table should feel like they belong there — made for
-                that moment, that person, that theme. From the chocolate drizzle to the packaging,
-                every detail is thought through. No two orders look the same, because no two
-                celebrations are.
+                We believe the treats on your table should look intentional — built for that moment,
+                that person, that room. From the chocolate drizzle to the ribbon on the box, every
+                detail gets thought through. No two orders look the same, because no two
+                celebrations should.
               </p>
               <p
                 className="font-sans"
@@ -235,8 +231,8 @@ export default function AboutPage() {
                 lineHeight: 1.65,
               }}
             >
-              Every treat is designed from scratch and themed for your celebration. Mix strawberries,
-              cake pops, pretzels, Oreos, and more into the perfect treat table or gift box.
+              Mix strawberries, cake pops, pretzels, Oreos, and more into a treat selection that
+              was built for your event — and no one else&apos;s.
             </p>
             <PillList items={treatTypes as unknown as string[]} />
             <div style={{ marginTop: 16 }}>

@@ -1,4 +1,6 @@
 import type { BlogSeoTarget, CitySeoTarget, PublishedRoute, ServiceSeoTarget } from "@/types/seo";
+import { services } from "@/data/services";
+import { locations } from "@/data/locations";
 
 export const publishedRoutes = [
   {
@@ -59,8 +61,23 @@ export const publishedRoutes = [
   },
 ] as const satisfies readonly PublishedRoute[];
 
-export const cityPageTargets = [] as const satisfies readonly CitySeoTarget[];
-export const servicePageTargets = [] as const satisfies readonly ServiceSeoTarget[];
+export const servicePageTargets = services.map((s) => ({
+  slug: s.slug,
+  title: s.seoTitle,
+  description: s.seoDescription,
+  published: true,
+  serviceType: s.name,
+})) satisfies readonly ServiceSeoTarget[];
+
+export const cityPageTargets = locations.map((l) => ({
+  slug: l.slug,
+  title: l.seoTitle,
+  description: l.seoDescription,
+  published: true,
+  city: l.city,
+  region: l.region,
+})) satisfies readonly CitySeoTarget[];
+
 export const blogPostTargets = [] as const satisfies readonly BlogSeoTarget[];
 
 export type PublishedPath = (typeof publishedRoutes)[number]["path"];

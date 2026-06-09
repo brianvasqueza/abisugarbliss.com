@@ -1,5 +1,6 @@
 import type { LocalArea, LocalProduct } from "@/types/seo";
-import { eventServices, serviceCards } from "@/features/home/data/content";
+import { locations } from "@/data/locations";
+import { services } from "@/data/services";
 
 export const primaryLocation = {
   city: "Houston",
@@ -10,14 +11,10 @@ export const primaryLocation = {
 } as const;
 
 export const serviceAreas = [
-  { name: "Houston", type: "City" },
-  { name: "Katy", type: "City" },
-  { name: "Pearland", type: "City" },
-  { name: "Sugar Land", type: "City" },
-  { name: "Pasadena", type: "City" },
-  { name: "Missouri City", type: "City" },
-  { name: "Cypress", type: "AdministrativeArea" },
-  { name: "The Heights", type: "Neighborhood" },
+  ...locations.map((location) => ({
+    name: location.city,
+    type: "City" as const,
+  })),
 ] as const satisfies readonly LocalArea[];
 
 export const localBusinessDetails = {
@@ -33,22 +30,14 @@ export const localBusinessDetails = {
   paymentAccepted: ["Cash", "Zelle", "Card"],
 } as const;
 
-export const localProducts = serviceCards.map((service): LocalProduct => ({
+export const localProducts = services.map((service): LocalProduct => ({
   name: service.name,
-  description: `${service.name} handcrafted for custom Houston celebrations, dessert tables, gift boxes, and party packs.`,
+  description: service.seoDescription,
   category: "Custom dessert treats",
 }));
 
-export const localServices = [
-  ...eventServices.map((service) => ({
-    name: service.name,
-    description: service.description,
-    serviceType: "Custom event dessert catering",
-  })),
-  {
-    name: "Custom Dessert Treats",
-    description:
-      "Made-to-order chocolate-covered strawberries, pretzels, cake pops, candy apples, Rice Krispies, Oreos, gift boxes, and party packs in Houston, TX.",
-    serviceType: "Custom dessert treats",
-  },
-] as const;
+export const localServices = services.map((service) => ({
+  name: service.name,
+  description: service.seoDescription,
+  serviceType: service.name,
+}));

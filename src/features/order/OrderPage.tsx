@@ -1,10 +1,7 @@
-"use client";
-
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/ui/PageHero";
-import AnimateOnScroll from "@/components/ui/Animation";
+import AnimateOnScroll from "@/components/ui/motion/AnimateOnScroll";
 import SectionHead from "@/components/ui/SectionHead";
 import { StepCard, CtaCard } from "@/components/ui/cards";
 import { Ornament } from "@/components/ui";
@@ -58,8 +55,6 @@ const timelineItems = [
 ] as const;
 
 export default function OrderPage() {
-  useScrollReveal();
-
   return (
     <div>
       <Header />

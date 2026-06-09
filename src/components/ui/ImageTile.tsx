@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { unsplashImage } from "@/lib/images";
+import { imageSource } from "@/lib/images";
 
 type ImageTileProps = {
   id: string;
@@ -15,6 +15,12 @@ type ImageTileProps = {
   position?: CSSProperties["objectPosition"];
   loading?: "eager" | "lazy";
   fetchPriority?: "high" | "low" | "auto";
+  /**
+   * Pass "100vw" for full-bleed hero/CTA backgrounds.
+   * Pass "(max-width: 768px) 100vw, 50vw" for two-column split layouts.
+   * Defaults to gallery/masonry sizing (3-col desktop, 2-col tablet, 1-col mobile).
+   */
+  sizes?: string;
 };
 
 export default function ImageTile({
@@ -27,11 +33,12 @@ export default function ImageTile({
   position = "center",
   loading = "lazy",
   fetchPriority = "auto",
+  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px",
 }: ImageTileProps) {
   const imgRef = useRef<HTMLImageElement>(null);
   const [status, setStatus] = useState<"loading" | "ok" | "error">("loading");
   const priority = loading === "eager" || fetchPriority === "high";
-  const src = id.startsWith("/") ? id : unsplashImage(id, w);
+  const src = imageSource(id, { width: w });
 
   useEffect(() => {
     const img = imgRef.current;
@@ -57,7 +64,7 @@ export default function ImageTile({
         loading={priority ? undefined : loading}
         fetchPriority={fetchPriority}
         decoding="async"
-        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 1000px"
+        sizes={sizes}
         className={imgClass}
         style={{ objectPosition: position }}
         onLoad={() => setStatus("ok")}

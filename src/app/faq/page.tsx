@@ -2,8 +2,8 @@ import FaqPage from "@/features/faq/FaqPage";
 import JsonLd from "@/components/seo/JsonLd";
 import { faqs } from "@/features/faq/data/faqs";
 import { getPublishedRoute } from "@/data/site-routes";
-import { createPageMetadata } from "@/lib/seo/metadata";
-import { createBreadcrumbSchema, createFaqSchema } from "@/lib/seo/schema";
+import { createPageMetadata } from "@/lib/seo";
+import { createBreadcrumbSchema, createFaqSchema } from "@/lib/seo";
 
 const route = getPublishedRoute("/faq");
 

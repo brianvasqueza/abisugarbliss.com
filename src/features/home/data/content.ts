@@ -15,18 +15,18 @@ export const serviceCards = [
 export const aboutCallout = {
   title: "No Two Orders Are Ever the Same",
   description:
-    "Tell us your theme, your colors, your moment — and we'll design something built around your celebration and nothing else. Quinceañera, baby shower, birthday, or wedding. It all starts from scratch.",
+    "Tell us your theme, your colors, the moment — and we build something that belongs there. Not a template. Not a repeat. Yours, from scratch, for that one celebration.",
   spanishDescription: "Cada dulce, diseñado desde cero para tu ocasión.",
   pills: ["Themed Designs", "Custom Colors", "Any Occasion"],
 } as const;
 
 export const giftBoxContent = {
-  imageLabel: "Luxury Party Pack",
+  imageLabel: "Sealed custom gift box of chocolate-dipped treats — AbiSugarBliss Houston TX",
   eyebrow: "The Gift They'll Never Forget",
   titleLineOne: "Party Packs &",
   titleLineTwo: "Gift Boxes",
   description:
-    "A strawberry bouquet that makes her cry happy tears. A themed table that stops every guest in their tracks. A gift box for someone who deserves something beautiful. Whatever the moment — we handcraft it.",
+    "A strawberry bouquet that earns a gasp when the lid comes off. A themed table that stops every guest before they find a seat. A gift box for someone who deserves something that looks like it was made just for them — because it was.",
   spanishDescription: "Cajas de regalo y paquetes para fiestas, hechos a mano con amor.",
   features: [
     "Custom themed treat boxes — your colors, your design",
@@ -39,47 +39,47 @@ export const giftBoxContent = {
 } as const;
 
 export const eventServices = [
-  { icon: "👑", name: "Quinceañeras", description: "The night she's been dreaming of deserves something extraordinary" },
-  { icon: "💍", name: "Weddings", description: "Treat tables and strawberry towers your guests will still be talking about" },
-  { icon: "🎂", name: "Birthdays", description: "Themed treats that make the birthday table everyone's favorite spot" },
-  { icon: "🌸", name: "Baby Showers", description: "Drizzled, themed, and wrapped perfectly for the sweetest arrival" },
-  { icon: "✝️", name: "Church Events", description: "Boxed treats and gift sets that sweeten any congregation gathering" },
-  { icon: "🏈", name: "Sports & Themed", description: "Team colors, logos, and custom designs — even the chocolate matches" },
-  { icon: "💝", name: "Valentine's & Holidays", description: "Seasonal sets for the people on your list who deserve the best" },
-  { icon: "🥂", name: "Corporate & Events", description: "Branded treat boxes and custom sets that leave a lasting impression" },
+  { icon: "👑", name: "Quinceañeras", description: "The night she's been dreaming about deserves treats as beautiful as she is" },
+  { icon: "💍", name: "Weddings", description: "Strawberry towers and themed treat tables your guests won't stop talking about" },
+  { icon: "🎂", name: "Birthdays", description: "Custom treats that make the birthday table the first place everyone goes" },
+  { icon: "🌸", name: "Baby Showers", description: "Soft themes, perfect drizzle, and packaging that photographs beautifully" },
+  { icon: "✝️", name: "Church Events", description: "Boxed treats and gift sets that sweeten any gathering, large or small" },
+  { icon: "🏈", name: "Sports & Themed", description: "Team colors, custom designs — even the chocolate matches the jersey" },
+  { icon: "💝", name: "Valentine's & Holidays", description: "Seasonal collections for the people who deserve something truly special" },
+  { icon: "🥂", name: "Corporate & Events", description: "Branded treat boxes that leave a lasting impression well after the event ends" },
 ] as const satisfies readonly EventService[];
 
 export const orderSteps = [
   {
     number: "01",
-    title: "Tell Us Your Vision",
-    body: "Message us on Instagram (@abisugarbliss) or text (346) 329-7493. Include your event date, treat type, quantity, and any theme or color inspo — photos are always welcome.",
+    title: "Share Your Vision",
+    body: "DM us on Instagram (@abisugarbliss) or text (346) 329-7493. Tell us your event date, treat type, quantity, and any theme or color inspiration. A photo of your decor or invites works perfectly.",
     note: undefined,
   },
   {
     number: "02",
     title: "Lock In Your Date",
-    body: "Once we've confirmed your details and availability, we'll send payment info. A 50% non-refundable deposit holds your spot. No deposit, no reservation.",
+    body: "We'll confirm your details and availability, then send payment info. A 50% deposit secures your spot on the calendar — without it, your date stays open.",
     note: "El 50% del depósito es requerido para confirmar tu orden.",
   },
   {
     number: "03",
     title: "Pick Up or Delivery",
-    body: "Your treats will be ready on the confirmed date, packaged and presentation-ready. Pick up locally or add delivery within the Houston area for a small fee.",
+    body: "Your treats arrive presentation-ready on the confirmed date — packaged and themed down to the last detail. Pick up locally or add delivery within the Houston area.",
     note: undefined,
   },
 ] as const satisfies readonly OrderStep[];
 
 export const orderCtaContent = {
-  imageLabel: "Dessert Flat-lay",
+  imageLabel: "Overhead display of custom chocolate-dipped strawberries — AbiSugarBliss Houston",
   icon: "🍓",
   title: "Ready to Order?",
-  subtitle: "Tell us your vision and we'll handle everything else — from design to final drizzle.",
+  subtitle: "Tell us what you're celebrating and we'll handle everything — from design to delivery.",
   spanishSubtitle: "¡Contáctanos y hagamos algo especial juntos!",
-  footerNote: "50% non-refundable deposit required to confirm all orders · Delivery available in Houston & surrounding areas",
+  footerNote: "50% deposit required to confirm your date · Full balance due before pickup or delivery · Serving Houston & surrounding areas",
   cards: [
     { icon: "📞", label: "Call or Text", value: "(346) 329-7493", sub: "Mon–Sat · 9am–7pm · Houston, TX", href: "tel:+13463297493", gold: false },
     { icon: "📩", label: "Instagram", value: "@abisugarbliss", sub: "We reply fast · Respondemos rápido ✦", href: "https://instagram.com/abisugarbliss", gold: false },
-    { icon: "📋", label: "Custom Order", value: "Fill Out Order Form →", sub: "For large or custom requests", href: "/contact", gold: true },
+    { icon: "📋", label: "Custom Order", value: "Fill Out Order Form →", sub: "For large orders & custom requests", href: "/contact#inquiry-form", gold: true },
   ] satisfies readonly CtaCardContent[],
 } as const;

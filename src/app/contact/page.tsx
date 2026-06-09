@@ -1,8 +1,7 @@
 import ContactPage from "@/features/contact/ContactPage";
 import JsonLd from "@/components/seo/JsonLd";
 import { getPublishedRoute } from "@/data/site-routes";
-import { createPageMetadata } from "@/lib/seo/metadata";
-import { createBreadcrumbSchema } from "@/lib/seo/schema";
+import { createBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
 
 const route = getPublishedRoute("/contact");
 

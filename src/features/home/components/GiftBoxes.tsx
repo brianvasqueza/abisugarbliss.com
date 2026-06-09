@@ -1,7 +1,7 @@
 "use client";
 
 import ImageTile from "@/components/ui/ImageTile";
-import AnimateOnScroll from "@/components/ui/Animation";
+import AnimateOnScroll from "@/components/ui/motion/AnimateOnScroll";
 import { FeatureList } from "@/components/ui/lists";
 import { Eyebrow, GoldButton } from "@/components/ui";
 import { IMG } from "@/data/images";
@@ -26,7 +26,7 @@ export default function GiftBoxes() {
           className="asb-gift-img"
           style={{ borderRadius: 12, overflow: "hidden", border: "2px solid rgba(201,150,106,.3)", aspectRatio: "4/5" }}
         >
-          <ImageTile id={IMG.partyPack} label={giftBoxContent.imageLabel} style={{ width: "100%", height: "100%" }} />
+          <ImageTile id={IMG.giftBoxPackaged} label={giftBoxContent.imageLabel} sizes="(max-width: 768px) 100vw, 50vw" style={{ width: "100%", height: "100%" }} />
         </AnimateOnScroll>
         <AnimateOnScroll className="flex flex-col" style={{ gap: 20 }}>
           <Eyebrow>{giftBoxContent.eyebrow}</Eyebrow>

@@ -1,8 +1,6 @@
-"use client";
-
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import About from "@/features/home/components/About";
 import CTA from "@/features/home/components/CTA";
+import FaqTeaser from "@/features/home/components/FaqTeaser";
 import Footer from "@/components/layout/Footer";
 import Gallery from "@/features/home/components/Gallery";
 import GiftBoxes from "@/features/home/components/GiftBoxes";
@@ -15,21 +13,29 @@ import Services from "@/features/home/components/Services";
 import Testimonials from "@/features/home/components/Testimonials";
 
 export default function HomePage() {
-  useScrollReveal();
-
   return (
     <div>
       <Header />
       <main id="main-content">
+        {/* Awareness */}
         <Hero />
         <Marquee />
-        <Services />
+        {/* Trust */}
         <About />
-        <GiftBoxes />
+        {/* Portfolio */}
         <Portfolio />
-        <Testimonials />
-        <HowToOrder />
+        {/* Services */}
+        <Services />
+        <GiftBoxes />
+        {/* Visual Proof */}
         <Gallery />
+        {/* Testimonials */}
+        <Testimonials />
+        {/* Process */}
+        <HowToOrder />
+        {/* FAQ */}
+        <FaqTeaser />
+        {/* CTA */}
         <CTA />
       </main>
       <Footer />

@@ -1,13 +1,26 @@
-"use client";
-
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/ui/PageHero";
-import AnimateOnScroll from "@/components/ui/Animation";
-import { CtaCard } from "@/components/ui/cards";
+import AnimateOnScroll from "@/components/ui/motion/AnimateOnScroll";
 import { Ornament } from "@/components/ui";
-import { orderCtaContent } from "@/features/home/data/content";
+import InquiryForm from "@/features/contact/InquiryForm";
+
+const quickContact = [
+  {
+    icon: "📞",
+    label: "Call or Text",
+    value: "(346) 329-7493",
+    sub: "Mon–Sat · 9am–7pm · Houston, TX",
+    href: "tel:+13463297493",
+  },
+  {
+    icon: "📩",
+    label: "Instagram DM",
+    value: "@abisugarbliss",
+    sub: "We reply fast · Respondemos rápido ✦",
+    href: "https://instagram.com/abisugarbliss",
+  },
+] as const;
 
 const infoItems = [
   { label: "Hours", value: "Monday – Saturday", sub: "9am – 7pm" },
@@ -16,9 +29,13 @@ const infoItems = [
   { label: "Delivery", value: "Available", sub: "Additional fee applies" },
 ] as const;
 
-export default function ContactPage() {
-  useScrollReveal();
+const trustStats = [
+  { stat: "500+", label: "Happy Clients" },
+  { stat: "4.9 ★", label: "Average Rating" },
+  { stat: "2–3 hrs", label: "Typical Reply Time" },
+] as const;
 
+export default function ContactPage() {
   return (
     <div>
       <Header />
@@ -26,13 +43,49 @@ export default function ContactPage() {
         <PageHero
           eyebrow="Houston, TX · Mon–Sat 9am–7pm"
           title="Let's Connect"
-          sub="DM us on Instagram, call or text, or fill out the order form. We typically respond within a few hours."
+          sub="DM us on Instagram, call or text, or fill out the form below. We typically respond within a few hours."
         />
 
-        {/* Contact cards — dark bg so CtaCard renders correctly */}
+        {/* Trust stats strip */}
+        <section style={{ background: "var(--dark)", padding: "40px 0", borderBottom: "1px solid rgba(201,150,106,.1)" }}>
+          <div
+            className="mx-auto px-6 asb-trust-stats"
+            style={{
+              maxWidth: 800,
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
+              gap: 0,
+            }}
+          >
+            {trustStats.map((item, i) => (
+              <div
+                key={item.stat}
+                style={{
+                  textAlign: "center",
+                  padding: "18px 24px",
+                  borderRight: i < trustStats.length - 1 ? "1px solid rgba(201,150,106,.2)" : "none",
+                }}
+              >
+                <p
+                  className="font-script"
+                  style={{ color: "var(--gold)", fontSize: "clamp(28px,4vw,38px)", margin: "0 0 4px", lineHeight: 1 }}
+                >
+                  {item.stat}
+                </p>
+                <p
+                  className="font-sans"
+                  style={{ fontSize: 11, color: "rgba(255,255,255,.55)", letterSpacing: ".15em", textTransform: "uppercase", margin: 0 }}
+                >
+                  {item.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Quick contact options */}
         <section
-          id="contact"
-          style={{ background: "var(--dark)", padding: "80px 0 90px", position: "relative", overflow: "hidden" }}
+          style={{ background: "var(--dark)", padding: "60px 0 70px", position: "relative", overflow: "hidden" }}
         >
           <div
             style={{
@@ -43,36 +96,117 @@ export default function ContactPage() {
               pointerEvents: "none",
             }}
           />
-          <div className="mx-auto px-6" style={{ maxWidth: 1080, position: "relative" }}>
+          <div className="mx-auto px-6" style={{ maxWidth: 800, position: "relative" }}>
+            <p
+              className="asb-eyebrow"
+              style={{ color: "rgba(255,255,255,.45)", margin: "0 0 24px", textAlign: "center" }}
+            >
+              Prefer a quick message?
+            </p>
             <div
               className="asb-cta-grid animate-on-scroll"
-              style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 18 }}
+              style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 18 }}
             >
-              {orderCtaContent.cards.map((c) => (
-                <CtaCard
+              {quickContact.map((c) => (
+                <a
                   key={c.label}
-                  icon={c.icon}
-                  label={c.label}
-                  value={c.value}
-                  sub={c.sub}
                   href={c.href}
-                  gold={c.gold}
-                />
+                  target={c.href.startsWith("http") ? "_blank" : undefined}
+                  rel={c.href.startsWith("http") ? "noopener" : undefined}
+                  className="cta-card"
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 8,
+                    background: "rgba(255,255,255,.06)",
+                    border: "1px solid rgba(201,150,106,.25)",
+                    borderRadius: 16,
+                    padding: "28px 26px",
+                    textDecoration: "none",
+                  }}
+                >
+                  <span style={{ fontSize: 26 }}>{c.icon}</span>
+                  <p className="asb-eyebrow" style={{ color: "rgba(255,255,255,.45)", margin: 0 }}>
+                    {c.label}
+                  </p>
+                  <p
+                    className="font-sans"
+                    style={{ color: "#fff", fontWeight: 500, fontSize: 17, margin: 0, lineHeight: 1.3 }}
+                  >
+                    {c.value}
+                  </p>
+                  <p
+                    className="font-sans"
+                    style={{ color: "rgba(255,255,255,.45)", fontSize: 12, margin: 0, fontWeight: 300 }}
+                  >
+                    {c.sub}
+                  </p>
+                </a>
               ))}
             </div>
-            <AnimateOnScroll className="text-center" style={{ marginTop: 36 }}>
+
+            <div style={{ textAlign: "center", marginTop: 36 }}>
               <p
                 className="font-sans"
-                style={{ color: "rgba(255,255,255,.4)", fontSize: 12, letterSpacing: ".03em" }}
+                style={{ color: "rgba(255,255,255,.35)", fontSize: 12, letterSpacing: ".03em", margin: 0 }}
               >
-                {orderCtaContent.footerNote}
+                50% deposit required to confirm your date · Full balance due before pickup or delivery · Serving Houston & surrounding areas
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Inquiry form */}
+        <section
+          id="inquiry-form"
+          style={{ background: "var(--bg)", padding: "90px 0 100px", position: "relative" }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "radial-gradient(ellipse at 20% 15%, rgba(242,196,196,.4) 0%, transparent 55%), radial-gradient(ellipse at 85% 80%, rgba(242,196,196,.25) 0%, transparent 55%)",
+              pointerEvents: "none",
+            }}
+          />
+          <div
+            className="mx-auto px-6"
+            style={{
+              maxWidth: 800,
+              position: "relative",
+              display: "flex",
+              flexDirection: "column",
+              gap: 32,
+            }}
+          >
+            <AnimateOnScroll className="text-center flex flex-col items-center" style={{ gap: 10 }}>
+              <p className="asb-eyebrow" style={{ color: "var(--gold)", margin: 0 }}>
+                Order Inquiry Form
+              </p>
+              <h2
+                className="font-script"
+                style={{ color: "var(--dark)", fontSize: "clamp(36px,6vw,58px)", margin: 0, lineHeight: 1 }}
+              >
+                Tell Us What You&apos;re Celebrating
+              </h2>
+              <Ornament glyph="✦" width={160} />
+              <p
+                className="font-sans"
+                style={{ fontWeight: 300, color: "var(--muted)", fontSize: 15, lineHeight: 1.7, margin: 0, maxWidth: 480 }}
+              >
+                Share a few details and we&apos;ll reach out within 2–3 hours to talk through
+                the design, timeline, and pricing. No commitment required.
+              </p>
+            </AnimateOnScroll>
+            <AnimateOnScroll style={{ transitionDelay: ".1s" }}>
+              <InquiryForm />
             </AnimateOnScroll>
           </div>
         </section>
 
         {/* Hours + service area */}
-        <section style={{ background: "var(--bg)", padding: "90px 0", position: "relative" }}>
+        <section style={{ background: "var(--bg-alt)", padding: "90px 0", position: "relative" }}>
           <div
             style={{
               position: "absolute",

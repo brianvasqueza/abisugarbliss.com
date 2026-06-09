@@ -1,0 +1,193 @@
+import type { ServicePageDef } from "@/types/seo";
+import { IMG } from "@/data/images";
+
+export const services = [
+  {
+    slug: "chocolate-covered-strawberries",
+    name: "Chocolate Covered Strawberries",
+    shortName: "Chocolate Strawberries",
+    keyword: "chocolate covered strawberries Houston TX",
+    secondaryKeywords: [
+      "custom chocolate strawberries Houston",
+      "chocolate dipped strawberries Houston",
+      "strawberry bouquets Houston TX",
+      "custom strawberries for events Houston",
+    ],
+    heroTitle: "Chocolate Strawberries",
+    heroEyebrow: "Houston, TX · Custom Handcrafted Treats",
+    heroSub: "Hand-dipped, themed to your palette, and packaged beautifully — the treat everyone photographs before they eat.",
+    tagline: "The Centerpiece of Every Celebration",
+    description:
+      "Dipped to order in dark, milk, or white chocolate and finished with custom drizzle colors, themed sprinkles, and designs built around your event. Made fresh for every order — no two arrangements look exactly alike, because no two celebrations should.",
+    spanishNote: "Fresas con chocolate personalizadas para tu celebración especial.",
+    heroImage: IMG.strawberries,
+    features: [
+      "Dark, milk & white chocolate options",
+      "Custom drizzle colors & patterns",
+      "Individual pieces or display arrangements",
+      "Strawberry bouquets & towers",
+      "Boxed for gifting or table presentation",
+      "Orders from 12 to 200+ pieces",
+    ],
+    seoTitle: "Custom Chocolate Covered Strawberries in Houston, TX | AbiSugarBliss",
+    seoDescription:
+      "Hand-dipped chocolate-covered strawberries made to order in Houston, TX. Custom colors, drizzle patterns, and themed designs for quinceañeras, weddings, birthdays, and more.",
+  },
+  {
+    slug: "cake-pops",
+    name: "Cake Pops",
+    shortName: "Cake Pops",
+    keyword: "cake pops Houston TX",
+    secondaryKeywords: [
+      "custom cake pops Houston",
+      "themed cake pops Houston TX",
+      "cake pops for birthdays Houston",
+      "cake pops for quinceaneras Houston",
+    ],
+    heroTitle: "Cake Pops",
+    heroEyebrow: "Houston, TX · Custom Handcrafted Treats",
+    heroSub: "A soft cake center, a smooth chocolate shell, and a design that matches your celebration exactly. The treat that disappears fastest.",
+    tagline: "Bite-Sized and Built for Your Celebration",
+    description:
+      "Vanilla, chocolate, and red velvet bases — dipped in your chosen color and finished with designs that match your event down to the detail. Individually wrapped for gifting or boxed as a set. They travel well, they look beautiful, and they're always the first thing gone.",
+    spanishNote: "Cake pops personalizados en los colores y temas de tu fiesta.",
+    heroImage: IMG.cakePops,
+    features: [
+      "Vanilla, chocolate & red velvet bases",
+      "Custom chocolate coating colors",
+      "Themed decorations & drizzle patterns",
+      "Individual wrappers for gifting",
+      "Team logos & themed designs available",
+      "Party packs from 12 to 100+ pops",
+    ],
+    seoTitle: "Custom Cake Pops in Houston, TX | AbiSugarBliss",
+    seoDescription:
+      "Custom cake pops made to order in Houston, TX — themed designs, custom colors, and perfect for birthday parties, quinceañeras, weddings, and events. Order yours today.",
+  },
+  {
+    slug: "chocolate-covered-oreos",
+    name: "Chocolate Covered Oreos",
+    shortName: "Chocolate Oreos",
+    keyword: "chocolate covered Oreos Houston TX",
+    secondaryKeywords: [
+      "custom chocolate Oreos Houston",
+      "dipped Oreos Houston TX",
+      "decorated Oreos for parties Houston",
+      "chocolate Oreo treats Houston",
+    ],
+    heroTitle: "Chocolate Oreos",
+    heroEyebrow: "Houston, TX · Custom Handcrafted Treats",
+    heroSub: "Your guests' favorite cookie, dressed up for the occasion. Hand-dipped, custom-decorated, and ready for the treat table.",
+    tagline: "Everyone's Favorite, Elevated",
+    description:
+      "Double-stuffed Oreos dipped in custom chocolate and finished with themed drizzle, sprinkles, and designs that match your palette. The perfect table companion to strawberries and cake pops — guests always go back for a second.",
+    spanishNote: "Oreos bañados en chocolate con diseños personalizados para tu evento.",
+    heroImage: IMG.oreos,
+    features: [
+      "Custom chocolate color coating",
+      "Themed decoration & drizzle patterns",
+      "Individually wrapped or display sets",
+      "Perfect table fillers & gift box additions",
+      "Sets from 12 to bulk party packs",
+      "Mix with strawberries & pretzels for combo packs",
+    ],
+    seoTitle: "Custom Chocolate Covered Oreos in Houston, TX | AbiSugarBliss",
+    seoDescription:
+      "Hand-dipped chocolate Oreos with custom designs — made to order in Houston, TX for birthdays, quinceañeras, weddings, and treat tables. Ask about combo packs.",
+  },
+  {
+    slug: "dessert-tables",
+    name: "Dessert Tables",
+    shortName: "Dessert Tables",
+    keyword: "dessert tables Houston TX",
+    secondaryKeywords: [
+      "custom dessert tables Houston",
+      "quinceanera dessert tables Houston",
+      "wedding dessert tables Houston TX",
+      "event dessert tables Houston",
+    ],
+    heroTitle: "Dessert Tables",
+    heroEyebrow: "Houston, TX · Full-Service Event Treats",
+    heroSub: "The table your guests walk toward first. Every piece themed, every color matched, every treat made by hand.",
+    tagline: "The Moment Everyone Stops At",
+    description:
+      "We plan the full selection, match every color, and package each piece to impress. Strawberries, cake pops, pretzels, Oreos — arranged into a table that looks as intentional as it tastes. Your guests won't just eat from it. They'll photograph it first.",
+    spanishNote: "Mesas de dulces personalizadas para tu quinceañera, boda, o celebración especial.",
+    heroImage: IMG.flatlay,
+    features: [
+      "Fully themed & color-coordinated display",
+      "Mix of strawberries, cake pops, pretzels & more",
+      "Custom packaging and labels",
+      "Consultation to plan your treat selection",
+      "Available for 50 to 500+ guests",
+      "Delivery available in Houston & surrounding areas",
+    ],
+    seoTitle: "Custom Dessert Tables in Houston, TX | AbiSugarBliss",
+    seoDescription:
+      "Custom dessert tables for quinceañeras, weddings, and events in Houston, TX. Every treat hand-made and themed to your colors. Consultation included.",
+  },
+  {
+    slug: "custom-treats",
+    name: "Custom Treats",
+    shortName: "Custom Treats",
+    keyword: "custom treats Houston TX",
+    secondaryKeywords: [
+      "custom dessert treats Houston",
+      "themed treats Houston TX",
+      "custom party treats Houston",
+      "handcrafted treats Houston",
+    ],
+    heroTitle: "Custom Treats",
+    heroEyebrow: "Houston, TX · Fully Custom Orders",
+    heroSub: "Share your inspiration and we'll figure out the rest. Every order starts from a conversation — no idea is too specific.",
+    tagline: "No Vision Too Specific",
+    description:
+      "Bring your Pinterest board, your party invitation, or just a color you love. Sports teams, Disney themes, floral palettes, corporate branding — if you can picture it, we can make it. Every order is designed from scratch, no templates involved.",
+    spanishNote: "Cualquier dulce, cualquier tema — diseñado desde cero para ti.",
+    heroImage: IMG.pinkPretzelsPackaged,
+    features: [
+      "Any theme · any color · any celebration",
+      "Candy apples, rice krispies, oreos & more",
+      "Custom logos and themed design elements",
+      "Mix-and-match treat combinations",
+      "Pinterest & photo inspiration welcome",
+      "Every order designed from scratch",
+    ],
+    seoTitle: "Custom Themed Dessert Treats in Houston, TX | AbiSugarBliss",
+    seoDescription:
+      "Custom handcrafted dessert treats in Houston, TX. Any theme, any color — candy apples, rice krispies, chocolate oreos, and more. Send us your inspiration.",
+  },
+  {
+    slug: "treat-boxes",
+    name: "Treat Boxes",
+    shortName: "Treat Boxes",
+    keyword: "treat boxes Houston TX",
+    secondaryKeywords: [
+      "custom treat boxes Houston",
+      "dessert gift boxes Houston TX",
+      "party favor treat boxes Houston",
+      "custom dessert boxes Houston",
+    ],
+    heroTitle: "Treat Boxes",
+    heroEyebrow: "Houston, TX · Custom Gift Sets",
+    heroSub: "The kind of gift that earns a reaction before it's fully unwrapped. Built by hand, themed to your occasion, packaged to impress.",
+    tagline: "The Gift They'll Never Forget",
+    description:
+      "Strawberries, cake pops, dipped Oreos, pretzels — mixed and matched, then packaged in boxes that look as considered as the treats inside. A single thoughtful gift or a hundred event favors. Every box goes out looking like it came from a boutique.",
+    spanishNote: "Cajas de dulces para regalos, recuerdos de fiesta, y sorpresas especiales.",
+    heroImage: IMG.giftBoxPackaged,
+    features: [
+      "Custom treat selection inside each box",
+      "Personalized packaging & labels available",
+      "Individual gifts or bulk event favor sets",
+      "Perfect for teachers, clients & thank-you gifts",
+      "Corporate branding & logo options available",
+      "Delivery in Houston & surrounding areas",
+    ],
+    seoTitle: "Custom Treat Boxes in Houston, TX | AbiSugarBliss",
+    seoDescription:
+      "Hand-assembled custom treat boxes and gift sets in Houston, TX. Chocolate strawberries, cake pops, Oreos, and more — packaged beautifully for any occasion.",
+  },
+] as const satisfies readonly ServicePageDef[];
+
+export const getService = (slug: string) => services.find((s) => s.slug === slug);

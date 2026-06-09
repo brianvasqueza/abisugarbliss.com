@@ -1,4 +1,4 @@
-import AnimateOnScroll from "@/components/ui/Animation";
+import AnimateOnScroll from "@/components/ui/motion/AnimateOnScroll";
 import { PillList } from "@/components/ui/lists";
 import { aboutCallout } from "@/features/home/data/content";
 

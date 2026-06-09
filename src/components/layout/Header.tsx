@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MobileNavigation from "@/components/layout/MobileNavigation";
 import Navigation from "@/components/layout/Navigation";
@@ -90,13 +91,13 @@ export default function Header() {
             AbiSugarBliss
           </button>
         ) : (
-          <a
+          <Link
             href="/"
             className="font-script"
             style={{ fontSize: 30, color: "var(--gold)", textDecoration: "none", lineHeight: 1 }}
           >
             AbiSugarBliss
-          </a>
+          </Link>
         )}
         <Navigation links={navigationLinks} onNavigate={go} />
         <button

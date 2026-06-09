@@ -1,4 +1,4 @@
-import AnimateOnScroll from "@/components/ui/Animation";
+import AnimateOnScroll from "@/components/ui/motion/AnimateOnScroll";
 import SectionHead from "@/components/ui/SectionHead";
 import { TestimonialCard } from "@/components/ui/cards";
 import { testimonials } from "@/features/home/data/testimonials";
@@ -20,6 +20,50 @@ export default function Testimonials() {
             What Our Clients Say
           </span>
         </SectionHead>
+
+        {/* Trust aggregate bar */}
+        <AnimateOnScroll
+          className="asb-trust-stats"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, 1fr)",
+            marginBottom: 44,
+            border: "1px solid rgba(201,150,106,.2)",
+            borderRadius: 16,
+            background: "rgba(255,255,255,.5)",
+            backdropFilter: "blur(8px)",
+            overflow: "hidden",
+          }}
+        >
+          {[
+            { stat: "500+", label: "Happy Clients" },
+            { stat: "4.9 ★", label: "Average Rating" },
+            { stat: "100%", label: "Custom Made" },
+          ].map((item, i) => (
+            <div
+              key={item.stat}
+              style={{
+                textAlign: "center",
+                padding: "22px 16px",
+                borderRight: i < 2 ? "1px solid rgba(201,150,106,.2)" : "none",
+              }}
+            >
+              <p
+                className="font-script"
+                style={{ color: "var(--gold)", fontSize: "clamp(26px,3.5vw,36px)", margin: "0 0 4px", lineHeight: 1 }}
+              >
+                {item.stat}
+              </p>
+              <p
+                className="asb-eyebrow"
+                style={{ color: "var(--muted)", margin: 0 }}
+              >
+                {item.label}
+              </p>
+            </div>
+          ))}
+        </AnimateOnScroll>
+
         <div className="asb-testi" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
           {testimonials.map((c, i) => (
             <TestimonialCard
@@ -46,8 +90,8 @@ export default function Testimonials() {
               <span className="asb-btn-shine" aria-hidden="true" />
               <span style={{ position: "relative", zIndex: 1 }}>Start Your Order →</span>
             </a>
-            <a href="/gallery" className="asb-btn asb-btn-outline" style={{ textDecoration: "none" }}>
-              See the Gallery
+            <a href="#how-to-order" className="asb-btn asb-btn-outline" style={{ textDecoration: "none" }}>
+              See How It Works
             </a>
           </div>
           <p className="font-sans" style={{ fontWeight: 300, color: "var(--muted)", fontSize: 12, margin: 0, letterSpacing: ".03em" }}>

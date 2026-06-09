@@ -1,5 +1,5 @@
 import ImageTile from "@/components/ui/ImageTile";
-import AnimateOnScroll from "@/components/ui/Animation";
+import AnimateOnScroll from "@/components/ui/motion/AnimateOnScroll";
 import { CtaCard } from "@/components/ui/cards";
 import { Ornament } from "@/components/ui";
 import { IMG } from "@/data/images";
@@ -9,7 +9,7 @@ export default function CTA() {
   return (
     <section id="order" aria-labelledby="order-title" style={{ position: "relative", padding: "110px 0", overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
-        <ImageTile id={IMG.flatlay} label={orderCtaContent.imageLabel} w={1700} style={{ width: "100%", height: "100%" }} />
+        <ImageTile id={IMG.flatlay} label={orderCtaContent.imageLabel} w={1700} sizes="100vw" style={{ width: "100%", height: "100%" }} />
       </div>
       <div style={{ position: "absolute", inset: 0, zIndex: 1, background: "rgba(43,26,26,.74)" }}></div>
       <div className="mx-auto px-6 text-center flex flex-col items-center" style={{ maxWidth: 1080, position: "relative", zIndex: 2, gap: 18 }}>
